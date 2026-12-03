@@ -1,80 +1,75 @@
 # 🏥 HomeCare CRM - Full-Stack Application
 
-A comprehensive, centralized Home Care Management CRM built with **React Vite** on the frontend, **Next.js API routes** on the backend, and local **JSON-based database storage**.
+A comprehensive, centralized Home Care Management CRM built with **Next.js** (React UI + API routes in one app) and local **JSON-based database storage**.
 
 ---
 
-## 📁 Project Architecture & Folder Breakdown
+## 📁 Project Structure
+
+Single **Next.js** app: the UI and the REST API live in one project, run with one command on one port.
 
 ```
 homecare/
-├── frontend/                     # React + Vite Client Application
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Dashboard.jsx               # Operational metrics, KPIs, quick actions
-│   │   │   ├── ClientManagement.jsx        # Client intake, directory, search, service history
-│   │   │   ├── ServiceManagement.jsx       # Patient Care, Home Care, Child Care, Cooking & rates
-│   │   │   ├── EnquiryManagement.jsx       # Leads pipeline & 1-click Convert to Client
-│   │   │   ├── StaffManagement.jsx         # Caregiver profiles, certifications, availability
-│   │   │   ├── StaffAssignmentManagement.jsx # Matching caregivers with shifts & scheduling
-│   │   │   ├── ReportsTracking.jsx         # Analytics, utilization, TXT report exporter
-│   │   │   ├── Sidebar.jsx                 # Responsive navigation drawer & brand header
-│   │   │   └── Header.jsx                  # Top context bar with status badges
-│   │   ├── data/
-│   │   │   └── initialData.js              # Mock/Initial dataset for seeds and offline fallback
-│   │   ├── services/
-│   │   │   └── api.js                      # Hybrid API client (REST API + LocalStorage fallback)
-│   │   ├── App.jsx                         # Main app shell & reactive global state
-│   │   ├── index.css                       # Tailwind CSS v4 styling
-│   │   └── main.jsx
-│   ├── vite.config.js
-│   └── package.json
-│
-├── backend/                      # Next.js 15 App Router REST API Server
+├── src/
 │   ├── app/
-│   │   └── api/
-│   │       ├── clients/
-│   │       │   ├── route.js                # GET all clients, POST new client
-│   │       │   └── [id]/route.js           # PUT update client, DELETE client
-│   │       ├── staff/
-│   │       │   ├── route.js                # GET all staff, POST new staff
-│   │       │   └── [id]/route.js           # PUT update staff details / availability
-│   │       ├── services/
-│   │       │   ├── route.js                # GET service catalogue
-│   │       │   └── [id]/route.js           # PUT update service pricing & scope
-│   │       ├── enquiries/
-│   │       │   ├── route.js                # GET enquiries, POST new lead
-│   │       │   └── [id]/route.js           # PUT update status / follow-up
-│   │       └── assignments/
-│   │           └── route.js                # GET & POST staff-to-client assignments
-│   ├── data/
-│   │   └── db.json                         # Centralized JSON database file
-│   ├── lib/
-│   │   └── db.js                           # Atomic read/write helper & CORS support
-│   ├── jsconfig.json
-│   └── package.json
-└── README.md
+│   │   ├── page.jsx                 # One URL: admin → CRM, everyone else → booking site
+│   │   ├── layout.jsx               # Root layout & metadata
+│   │   ├── globals.css              # Tailwind CSS v4
+│   │   └── api/                     # REST API                 →  /api/...
+│   │       ├── auth/login, auth/logout  # Admin session (httpOnly signed cookie)
+│   │       ├── clients/             # GET, POST  · [id]: PUT, DELETE
+│   │       ├── staff/               # GET, POST  · [id]: PUT
+│   │       ├── services/            # GET        · [id]: PUT
+│   │       ├── enquiries/           # GET, POST  · [id]: PUT
+│   │       └── assignments/         # GET, POST
+│   ├── components/
+│   │   ├── CrmApp.jsx               # Admin CRM shell & global state
+│   │   ├── Dashboard.jsx, ClientManagement.jsx, ServiceManagement.jsx,
+│   │   │   EnquiryManagement.jsx, StaffManagement.jsx,
+│   │   │   StaffAssignmentManagement.jsx, ReportsTracking.jsx,
+│   │   │   Sidebar.jsx, Header.jsx
+│   │   └── public/
+│   │       ├── PublicSite.jsx       # Landing page, services, WhatsApp enquiry form
+│   │       └── WhatsAppIcon.jsx
+│   ├── config/contact.js            # WhatsApp number & business name
+│   ├── services/api.js              # API client (server is the only source of truth)
+│   ├── lib/auth.js                  # Login check, session signing, API guards
+│   └── lib/db.js                    # JSON file read/write helper
+├── data/db.json                     # JSON database file
+├── public/                          # Static assets
+├── package.json
+└── next.config.mjs
 ```
 
 ---
 
-## 🚀 How to Run the Project
+## 🚀 How to Run
 
-### 1. Start the Backend API Server
-Open a terminal in the root directory:
 ```bash
-cd backend
+npm install
+cp .env.example .env.local   # then set ADMIN_PASSWORD and SESSION_SECRET
 npm run dev
 ```
-> The Next.js API server will run on **http://localhost:5000** (endpoints available at `http://localhost:5000/api/...`).
 
-### 2. Start the Frontend Application
-Open another terminal:
-```bash
-cd frontend
-npm run dev
+Open **http://localhost:3000**. Everyone uses this one URL:
+
+- **Customers** see the booking website (services, booking form, WhatsApp).
+- **Admin** clicks **Login** in the header, signs in, and the same page becomes the CRM. **Logout** is in the sidebar.
+
+All CRM APIs require the admin session. Only `GET /api/services` and booking (`POST /api/enquiries`, validated and limited to safe fields) are public.
+
+### Configure WhatsApp
+Set the company's number in [`src/config/contact.js`](src/config/contact.js):
+```js
+export const WHATSAPP_NUMBER = '919876543210'; // country code + number, digits only
 ```
-> The Vite development server will run and display a local URL (typically **http://localhost:5173**).
+
+---
+
+## 💬 Public Website & WhatsApp Contact
+
+- WhatsApp click-to-chat buttons in the header, hero, on every service card, and a floating button.
+- **Booking form**: saves the booking into the CRM's Enquiry pipeline (tagged `Website Booking`, with area and preferred start date), then offers a "Get updates on WhatsApp" button pre-filled with the booking ID.
 
 ---
 

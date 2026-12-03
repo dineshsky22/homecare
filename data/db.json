@@ -1,0 +1,495 @@
+{
+  "clients": [
+    {
+      "name": "dinesh",
+      "phone": "9999955555",
+      "email": "",
+      "address": "sivakasi (full address to be updated on home visit)",
+      "emergencyContact": "Pending",
+      "requiredService": "Patient Care",
+      "status": "Active",
+      "notes": "Converted from enquiry ENQ-103. Note: nee medicine support also",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "action": "Converted from Enquiry",
+          "notes": "Enquiry #ENQ-103"
+        }
+      ],
+      "id": "CL-103",
+      "registeredDate": "2026-11-30"
+    },
+    {
+      "name": "dinesh",
+      "phone": "962680245",
+      "email": "",
+      "address": "sivakasi",
+      "emergencyContact": "",
+      "requiredService": "Child Care",
+      "status": "Active",
+      "notes": "nil",
+      "id": "CL-102",
+      "registeredDate": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "action": "Client Registered",
+          "notes": "Initial intake"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "Staff Assigned",
+          "notes": "Assigned: kalai for Child Care"
+        }
+      ]
+    },
+    {
+      "name": "deena",
+      "phone": "962648001",
+      "email": "dineshkumarsatha22@gmail.com",
+      "address": "75,south street , sivakasi , 626138",
+      "emergencyContact": "9894218225",
+      "requiredService": "Child Care",
+      "status": "Active",
+      "notes": "nil",
+      "id": "CL-101",
+      "registeredDate": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "action": "Client Registered",
+          "notes": "Initial intake"
+        }
+      ]
+    }
+  ],
+  "staff": [
+    {
+      "id": "ST-105",
+      "name": "Rebeka",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "9342788346",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-106",
+      "name": "Saral",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "8925004916",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-107",
+      "name": "Kalaiarasi",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "9655210854",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-108",
+      "name": "Santhi",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "9345497991",
+      "email": "",
+      "address": "Komarapalayam",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-109",
+      "name": "Suganya",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "7848964411",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-110",
+      "name": "Santhamani",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "9384982664",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-111",
+      "name": "Mehala",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "8098015733",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-112",
+      "name": "Lakshmi Bhavani",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "9600468023",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-113",
+      "name": "Jothi",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "9047370957",
+      "email": "",
+      "address": "Karur",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-114",
+      "name": "Pairose",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "6384368885",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-115",
+      "name": "Devi",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "7530013995",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-116",
+      "name": "Intharani",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "9600343781",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-117",
+      "name": "Eshwari",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "7598749462",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-118",
+      "name": "Selva",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "7402331814",
+      "email": "",
+      "address": "Thiruchengodu",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-119",
+      "name": "Dharmendran",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "7373738689",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-120",
+      "name": "Maheshwari",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "8148019570",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-121",
+      "name": "Amrin",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "7904758652",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    },
+    {
+      "id": "ST-122",
+      "name": "Murali",
+      "role": "Caregiver",
+      "category": "Home Care",
+      "phone": "7867807460",
+      "email": "",
+      "address": "",
+      "experience": "",
+      "availability": "Available",
+      "certifications": [],
+      "rating": 5
+    }
+  ],
+  "services": [
+    {
+      "id": "SRV-01",
+      "name": "Patient Care",
+      "description": "Post-operative, palliative, bedridden, and general health vitals monitoring by trained nurses.",
+      "hourlyRate": 348,
+      "dailyRate": 2198,
+      "features": [
+        "Vitals & medication tracking",
+        "Wound dressing & hygiene",
+        "Mobility support",
+        "Emergency response readiness"
+      ]
+    },
+    {
+      "id": "SRV-02",
+      "name": "Home Care",
+      "description": "Assistance with daily living activities, companion care, mobility support, and medication reminders.",
+      "hourlyRate": 250,
+      "dailyRate": 1600,
+      "features": [
+        "Personal grooming assistance",
+        "Companionship & light exercise",
+        "House upkeep support",
+        "Doctor visit assistance"
+      ]
+    },
+    {
+      "id": "SRV-03",
+      "name": "Child Care",
+      "description": "Reliable, warm, and professional babysitters and nannies for infants, toddlers, and young kids.",
+      "hourlyRate": 300,
+      "dailyRate": 1900,
+      "features": [
+        "Infant feeding & sleep routines",
+        "Cognitive play & activities",
+        "School drop/pick assistance",
+        "Safe and verified nannies"
+      ]
+    },
+    {
+      "id": "SRV-04",
+      "name": "Cooking",
+      "description": "Personalized home cooking services tailored to patient diets, vegetarian, elderly, and family preferences.",
+      "hourlyRate": 200,
+      "dailyRate": 1700,
+      "features": [
+        "Diabetic & hypertensive friendly",
+        "Hygienic prep with fresh ingredients",
+        "Custom meal planning",
+        "Breakfast, lunch & dinner plans"
+      ]
+    }
+  ],
+  "enquiries": [
+    {
+      "name": "ironman",
+      "phone": "5696545213",
+      "email": "",
+      "serviceInterested": "Patient Care",
+      "message": "",
+      "area": "himalayas",
+      "preferredDate": "2026-12-15",
+      "followUpDate": "2026-12-15",
+      "priority": "Medium",
+      "source": "Website Booking",
+      "notes": "Booked from website · Area: himalayas · Preferred start: 2026-12-15",
+      "id": "ENQ-105",
+      "date": "2026-12-03",
+      "status": "New"
+    },
+    {
+      "name": "spiderman",
+      "phone": "9626448001",
+      "email": "",
+      "serviceInterested": "Cooking",
+      "message": "nil",
+      "area": "asguard",
+      "preferredDate": "2026-12-21",
+      "followUpDate": "2026-12-21",
+      "priority": "Medium",
+      "source": "Website Booking",
+      "notes": "Booked from website · Area: asguard · Preferred start: 2026-12-21",
+      "id": "ENQ-104",
+      "date": "2026-12-03",
+      "status": "New"
+    },
+    {
+      "name": "dinesh",
+      "phone": "9999955555",
+      "email": "",
+      "serviceInterested": "Patient Care",
+      "message": "nee medicine support also",
+      "area": "sivakasi",
+      "preferredDate": "2026-12-01",
+      "followUpDate": "2026-12-01",
+      "priority": "Medium",
+      "source": "Website Booking",
+      "notes": "Booked from website · Area: sivakasi · Preferred start: 2026-12-01",
+      "id": "ENQ-103",
+      "date": "2026-11-30",
+      "status": "Converted"
+    },
+    {
+      "name": "dinesh",
+      "phone": "9080861947",
+      "email": "",
+      "serviceInterested": "Child Care",
+      "message": "",
+      "area": "krishnankovil",
+      "preferredDate": "2026-12-02",
+      "followUpDate": "2026-12-02",
+      "priority": "Medium",
+      "source": "Website Booking",
+      "notes": "Booked from website · Area: krishnankovil · Preferred start: 2026-12-02",
+      "id": "ENQ-102",
+      "date": "2026-11-30",
+      "status": "New"
+    },
+    {
+      "name": "dinesh",
+      "phone": "9626448001",
+      "email": "",
+      "serviceInterested": "Patient Care",
+      "message": "take care a patient",
+      "area": "krishnankovil",
+      "preferredDate": "2026-11-30",
+      "followUpDate": "2026-11-30",
+      "priority": "Medium",
+      "source": "Website Booking",
+      "notes": "Booked from website · Area: krishnankovil · Preferred start: 2026-11-30",
+      "id": "ENQ-101",
+      "date": "2026-11-30",
+      "status": "New"
+    }
+  ],
+  "assignments": [
+    {
+      "clientId": "CL-102",
+      "staffId": "ST-103",
+      "serviceType": "Child Care",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-30",
+      "shiftTime": "08:00 AM - 04:00 PM",
+      "notes": "",
+      "clientName": "dinesh",
+      "staffName": "kalai",
+      "id": "ASG-101",
+      "status": "Cancelled"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "NTF-104",
+      "type": "booking",
+      "title": "New website booking",
+      "message": "ironman booked Patient Care · himalayas",
+      "tab": "enquiries",
+      "refId": "ENQ-105",
+      "createdAt": "2026-12-03T03:30:00.000Z",
+      "read": true
+    },
+    {
+      "id": "NTF-103",
+      "type": "booking",
+      "title": "New website booking",
+      "message": "spiderman booked Cooking · asguard",
+      "tab": "enquiries",
+      "refId": "ENQ-104",
+      "createdAt": "2026-12-03T03:30:00.000Z",
+      "read": true
+    },
+    {
+      "id": "NTF-102",
+      "type": "booking",
+      "title": "New website booking",
+      "message": "dinesh booked Child Care · krishnankovil",
+      "tab": "enquiries",
+      "refId": "ENQ-102",
+      "createdAt": "2026-11-30T03:30:00.000Z",
+      "read": true
+    },
+    {
+      "id": "NTF-101",
+      "type": "booking",
+      "title": "New website booking",
+      "message": "dinesh booked Patient Care · krishnankovil",
+      "tab": "enquiries",
+      "refId": "ENQ-101",
+      "createdAt": "2026-11-30T03:30:00.000Z",
+      "read": true
+    }
+  ]
+}
