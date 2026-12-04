@@ -80,6 +80,7 @@ import { apiService } from '@/services/api';
     const [notifications, setNotifications] = useState([]);
     const [desktopPermission, setDesktopPermission] = useState('unsupported');
     const knownNotificationIds = useRef(null);
+    const dismissedIds = useRef(new Set()); // hidden at once, even if a poll is already in flight
 
     useEffect(() => {
       if ('Notification' in window) setDesktopPermission(Notification.permission);
@@ -133,7 +134,7 @@ import { apiService } from '@/services/api';
     // Fetch notifications; alert only for website bookings (admins already know about their own actions)
     const refreshNotifications = async ({ alertNew = true } = {}) => {
       try {
-        const latest = await apiService.getNotifications();
+        const latest = (await apiService.getNotifications()).filter(n => !dismissedIds.current.has(n.id));
         const known = knownNotificationIds.current;
         const fresh = known ? latest.filter(n => !known.has(n.id)) : [];
         knownNotificationIds.current = new Set(latest.map(n => n.id));
@@ -159,14 +160,15 @@ import { apiService } from '@/services/api';
 
     const openNotification = async (n) => {
       setActiveTab(n.tab || 'dashboard');
-      if (!n.read) {
-        setNotifications(prev => prev.map(x => x.id === n.id ? { ...x, read: true } : x));
-        apiService.markNotificationsRead([n.id]).catch(() => {});
-      }
+      // Seen -> removed from the bell
+      dismissedIds.current.add(n.id);
+      setNotifications(prev => prev.filter(x => x.id !== n.id));
+      apiService.markNotificationsRead([n.id]).catch(() => {});
     };
 
     const markAllNotificationsRead = async () => {
-      setNotifications(prev => prev.map(x => ({ ...x, read: true })));
+      notifications.forEach(n => dismissedIds.current.add(n.id));
+      setNotifications([]);
       apiService.markNotificationsRead().catch(() => {});
     };
 

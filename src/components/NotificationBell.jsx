@@ -59,7 +59,7 @@ export default function NotificationBell({ notifications, onOpen, onMarkAllRead,
             </div>
             {unread > 0 && (
               <button onClick={onMarkAllRead} className="text-xs font-semibold text-teal-600 hover:text-teal-700 cursor-pointer">
-                Mark all read
+                Clear all
               </button>
             )}
           </div>
@@ -80,7 +80,7 @@ export default function NotificationBell({ notifications, onOpen, onMarkAllRead,
 
           <ul className="max-h-96 overflow-y-auto divide-y divide-slate-100">
             {notifications.length === 0 && (
-              <li className="px-4 py-10 text-center text-xs text-slate-400">No notifications yet</li>
+              <li className="px-4 py-10 text-center text-xs text-slate-400">No new notifications</li>
             )}
             {notifications.map(n => {
               const { icon: Icon, chip } = TYPE_STYLE[n.type] || TYPE_STYLE.enquiry;

@@ -63,12 +63,16 @@ export function nextId(items = [], prefix, start = 101) {
   return `${prefix}-${max + 1}`;
 }
 
-// Records a CRM event for the admin notification bell. Keeps the latest 200.
+// Records a CRM event for the admin notification bell. Keeps the latest 200 unseen ones.
 // type: 'booking' | 'enquiry' | 'client' | 'assignment' | 'assignment_done'
 export function addNotification(db, { type, title, message, tab, refId }) {
   const list = db.notifications || [];
+  // Seen notifications are deleted, so IDs come from a counter that never goes back
+  // (otherwise a new alert could reuse an old ID and the CRM would not chime for it).
+  const lastNumber = Number(nextId(list, 'NTF').slice(4)) - 1;
+  db.notificationSeq = Math.max(db.notificationSeq || 100, lastNumber) + 1;
   const note = {
-    id: nextId(list, 'NTF'),
+    id: `NTF-${db.notificationSeq}`,
     type,
     title,
     message,
