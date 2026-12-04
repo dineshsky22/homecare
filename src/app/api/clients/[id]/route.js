@@ -11,7 +11,7 @@ export async function PUT(request, { params }) {
   try {
     const { id } = await params;
     const body = await request.json();
-    const db = getDatabase();
+    const db = await getDatabase();
     
     const index = db.clients.findIndex(c => c.id === id);
     if (index === -1) {
@@ -19,7 +19,7 @@ export async function PUT(request, { params }) {
     }
 
     db.clients[index] = { ...db.clients[index], ...body };
-    saveDatabase(db);
+    await saveDatabase(db);
 
     return NextResponse.json(db.clients[index], { headers: corsHeaders() });
   } catch (err) {
@@ -31,9 +31,9 @@ export async function DELETE(request, { params }) {
   if (!isAdminRequest(request)) return unauthorized();
   try {
     const { id } = await params;
-    const db = getDatabase();
+    const db = await getDatabase();
     db.clients = db.clients.filter(c => c.id !== id);
-    saveDatabase(db);
+    await saveDatabase(db);
     return NextResponse.json({ success: true }, { headers: corsHeaders() });
   } catch (err) {
     return NextResponse.json({ error: 'Failed to delete client' }, { status: 500, headers: corsHeaders() });

@@ -6,6 +6,6 @@ export async function OPTIONS() {
 }
 
 export async function GET() {
-  const db = getDatabase();
+  const db = await getDatabase();
   return NextResponse.json(db.services || [], { headers: corsHeaders() });
 }

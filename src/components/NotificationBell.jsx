@@ -69,7 +69,7 @@ export default function NotificationBell({ notifications, onOpen, onMarkAllRead,
               onClick={onEnableDesktop}
               className="w-full flex items-center gap-2 px-4 py-2.5 bg-teal-50 text-teal-800 text-xs font-semibold hover:bg-teal-100 cursor-pointer text-left"
             >
-              <BellRing className="w-4 h-4 shrink-0" /> Turn on phone &amp; desktop alerts on this device
+              <BellRing className="w-4 h-4 shrink-0" /> Turn on desktop alerts for new bookings
             </button>
           )}
           {desktopPermission === 'denied' && (

@@ -8,7 +8,7 @@ export async function OPTIONS() {
 
 export async function GET(request) {
   if (!isAdminRequest(request)) return unauthorized();
-  const db = getDatabase();
+  const db = await getDatabase();
   return NextResponse.json(db.staff || [], { headers: corsHeaders() });
 }
 
@@ -16,7 +16,7 @@ export async function POST(request) {
   if (!isAdminRequest(request)) return unauthorized();
   try {
     const body = await request.json();
-    const db = getDatabase();
+    const db = await getDatabase();
 
     const newStaff = {
       ...body,
@@ -26,7 +26,7 @@ export async function POST(request) {
     };
 
     db.staff = [newStaff, ...(db.staff || [])];
-    saveDatabase(db);
+    await saveDatabase(db);
 
     return NextResponse.json(newStaff, { status: 201, headers: corsHeaders() });
   } catch (err) {

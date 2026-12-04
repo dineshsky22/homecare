@@ -11,7 +11,7 @@ export async function PUT(request, { params }) {
   try {
     const { id } = await params;
     const body = await request.json();
-    const db = getDatabase();
+    const db = await getDatabase();
     
     const index = db.staff.findIndex(s => s.id === id);
     if (index === -1) {
@@ -19,7 +19,7 @@ export async function PUT(request, { params }) {
     }
 
     db.staff[index] = { ...db.staff[index], ...body };
-    saveDatabase(db);
+    await saveDatabase(db);
 
     return NextResponse.json(db.staff[index], { headers: corsHeaders() });
   } catch (err) {

@@ -8,7 +8,7 @@ export async function OPTIONS() {
 
 export async function GET(request) {
   if (!isAdminRequest(request)) return unauthorized();
-  const db = getDatabase();
+  const db = await getDatabase();
   return NextResponse.json(db.clients || [], { headers: corsHeaders() });
 }
 
@@ -16,7 +16,7 @@ export async function POST(request) {
   if (!isAdminRequest(request)) return unauthorized();
   try {
     const body = await request.json();
-    const db = getDatabase();
+    const db = await getDatabase();
     
     const newClient = {
       ...body,
@@ -27,7 +27,7 @@ export async function POST(request) {
 
     addNotification(db, { type: 'client', title: 'Client registered', message: `${newClient.name} · ${newClient.requiredService || 'Service not set'}`, tab: 'clients', refId: newClient.id });
     db.clients = [newClient, ...(db.clients || [])];
-    saveDatabase(db);
+    await saveDatabase(db);
 
     return NextResponse.json(newClient, { status: 201, headers: corsHeaders() });
   } catch (err) {

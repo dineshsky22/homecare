@@ -14,7 +14,7 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
     }
 
-    const db = getDatabase();
+    const db = await getDatabase();
     const asg = (db.assignments || []).find(a => a.id === id);
     if (!asg) return NextResponse.json({ error: 'Assignment not found' }, { status: 404 });
 
@@ -35,7 +35,7 @@ export async function PUT(request, { params }) {
     }
 
     addNotification(db, { type: 'assignment_done', title: `Assignment ${status.toLowerCase()}`, message: `${asg.staffName} · ${asg.clientName}`, tab: 'assignments', refId: asg.id });
-    saveDatabase(db);
+    await saveDatabase(db);
     return NextResponse.json(asg);
   } catch (err) {
     return NextResponse.json({ error: 'Failed to update assignment' }, { status: 500 });

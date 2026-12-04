@@ -8,7 +8,7 @@ export async function OPTIONS() {
 
 export async function GET(request) {
   if (!isAdminRequest(request)) return unauthorized();
-  const db = getDatabase();
+  const db = await getDatabase();
   return NextResponse.json(db.enquiries || [], { headers: corsHeaders() });
 }
 
@@ -45,7 +45,7 @@ function publicBooking(body, services) {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const db = getDatabase();
+    const db = await getDatabase();
     const isAdmin = isAdminRequest(request);
 
     let fields = body;
@@ -66,7 +66,7 @@ export async function POST(request) {
       ? { type: 'enquiry', title: 'Enquiry logged', message: `${newEnquiry.name} · ${newEnquiry.serviceInterested}`, tab: 'enquiries', refId: newEnquiry.id }
       : { type: 'booking', title: 'New website booking', message: `${newEnquiry.name} booked ${newEnquiry.serviceInterested}${newEnquiry.area ? ` · ${newEnquiry.area}` : ''}`, tab: 'enquiries', refId: newEnquiry.id });
     db.enquiries = [newEnquiry, ...(db.enquiries || [])];
-    saveDatabase(db);
+    await saveDatabase(db);
 
     return NextResponse.json(newEnquiry, { status: 201, headers: corsHeaders() });
   } catch (err) {

@@ -5,6 +5,6 @@ export const dynamic = 'force-dynamic';
 
 // Always the customer booking site, even for a logged-in admin.
 // Lets the admin keep the CRM in one tab and the customer view in another.
-export default function BookPage() {
-  return <PublicSite services={getPublicServices()} />;
+export default async function BookPage() {
+  return <PublicSite services={await getPublicServices()} />;
 }

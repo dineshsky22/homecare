@@ -8,7 +8,7 @@ export async function OPTIONS() {
 
 export async function GET(request) {
   if (!isAdminRequest(request)) return unauthorized();
-  const db = getDatabase();
+  const db = await getDatabase();
   return NextResponse.json(db.assignments || [], { headers: corsHeaders() });
 }
 
@@ -16,7 +16,7 @@ export async function POST(request) {
   if (!isAdminRequest(request)) return unauthorized();
   try {
     const body = await request.json();
-    const db = getDatabase();
+    const db = await getDatabase();
 
     const client = (db.clients || []).find(c => c.id === body.clientId);
     const member = (db.staff || []).find(s => s.id === body.staffId);
@@ -55,7 +55,7 @@ export async function POST(request) {
 
     addNotification(db, { type: 'assignment', title: 'Staff assigned', message: `${newAssignment.staffName} → ${newAssignment.clientName} (${newAssignment.serviceType})`, tab: 'assignments', refId: newAssignment.id });
     db.assignments = [newAssignment, ...(db.assignments || [])];
-    saveDatabase(db);
+    await saveDatabase(db);
 
     return NextResponse.json(newAssignment, { status: 201, headers: corsHeaders() });
   } catch (err) {

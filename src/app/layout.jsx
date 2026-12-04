@@ -1,15 +1,13 @@
 import './globals.css';
-import PwaRegister from '@/components/PwaRegister';
 
 export const metadata = {
   title: 'Best Time HomeCare',
   description: 'Trusted home care, patient care, child care and cooking services.',
   applicationName: 'Best Time HomeCare',
   icons: {
-    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icons/icon-192.png', sizes: '192x192' }],
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
     apple: '/icons/apple-touch-icon.png',
   },
-  appleWebApp: { capable: true, title: 'Best Time', statusBarStyle: 'default' },
 };
 
 export const viewport = {
@@ -24,7 +22,6 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         {children}
-        <PwaRegister />
       </body>
     </html>
   );

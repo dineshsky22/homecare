@@ -1,27 +1,46 @@
 import fs from 'fs';
 import path from 'path';
-import { pushToAdmins } from './push';
+import { Redis } from '@upstash/redis';
+import seedData from '../../data/db.json';
 
+// Storage:
+// - Local (npm run dev): data/db.json on disk.
+// - Vercel: the filesystem is read-only, so the same JSON document lives in Upstash Redis.
+//   Add the Upstash Redis integration in Vercel; it sets the env vars read below.
+//   The first request copies data/db.json into Redis as the starting data.
 const DB_FILE = path.join(process.cwd(), 'data', 'db.json');
+const DB_KEY = 'homecare:db';
 
-export function getDatabase() {
-  try {
-    const raw = fs.readFileSync(DB_FILE, 'utf-8');
-    return JSON.parse(raw);
-  } catch (error) {
-    console.error('Error reading JSON database:', error);
-    return { clients: [], staff: [], services: [], enquiries: [], assignments: [] };
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+const redis = redisUrl && redisToken ? new Redis({ url: redisUrl, token: redisToken }) : null;
+
+function assertStorage() {
+  if (!redis && process.env.VERCEL) {
+    throw new Error('Database is not connected. Add the Upstash Redis integration in Vercel, then redeploy.');
   }
 }
 
-export function saveDatabase(data) {
-  try {
-    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf-8');
-    return true;
-  } catch (error) {
-    console.error('Error writing JSON database:', error);
-    return false;
+export async function getDatabase() {
+  assertStorage();
+  if (redis) {
+    const data = await redis.get(DB_KEY);
+    if (data) return data;
+    await redis.set(DB_KEY, seedData);
+    return structuredClone(seedData);
   }
+  return JSON.parse(fs.readFileSync(DB_FILE, 'utf-8'));
+}
+
+// Throws on failure so the API returns an error instead of pretending it saved
+export async function saveDatabase(data) {
+  assertStorage();
+  if (redis) {
+    await redis.set(DB_KEY, data);
+    return true;
+  }
+  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf-8');
+  return true;
 }
 
 // CORS Helper for seamless integration with frontend Vite
@@ -44,7 +63,7 @@ export function nextId(items = [], prefix, start = 101) {
   return `${prefix}-${max + 1}`;
 }
 
-// Records a CRM event for the admin notification bell (and pushes it to subscribed devices). Keeps the latest 200.
+// Records a CRM event for the admin notification bell. Keeps the latest 200.
 // type: 'booking' | 'enquiry' | 'client' | 'assignment' | 'assignment_done'
 export function addNotification(db, { type, title, message, tab, refId }) {
   const list = db.notifications || [];
@@ -59,6 +78,5 @@ export function addNotification(db, { type, title, message, tab, refId }) {
     read: false,
   };
   db.notifications = [note, ...list].slice(0, 200);
-  pushToAdmins(note, db.pushSubscriptions); // phone / desktop push, even when the CRM is closed
   return note;
 }

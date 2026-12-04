@@ -8,11 +8,11 @@ export async function POST(request) {
   let body = {};
   try { body = await request.json(); } catch {}
 
-  const db = getDatabase();
+  const db = await getDatabase();
   const ids = new Set(Array.isArray(body.ids) ? body.ids : []);
   (db.notifications || []).forEach(n => {
     if (body.all || ids.has(n.id)) n.read = true;
   });
-  saveDatabase(db);
+  await saveDatabase(db);
   return NextResponse.json({ ok: true });
 }

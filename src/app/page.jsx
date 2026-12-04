@@ -9,5 +9,5 @@ export const dynamic = 'force-dynamic';
 export default async function HomePage() {
   const admin = await getAdminSession();
   if (admin) return <CrmApp />;
-  return <PublicSite services={getPublicServices()} />;
+  return <PublicSite services={await getPublicServices()} />;
 }
