@@ -83,6 +83,6 @@ export function addNotification(db, { type, title, message, tab, refId }) {
     read: false,
   };
   db.notifications = [note, ...list].slice(0, 200);
-  sendAlerts(note, db.pushSubscriptions); // phone/desktop push + Telegram, even when the CRM is closed
+  sendAlerts(note, db.pushSubscriptions); // phone/desktop push, even when the CRM is closed
   return note;
 }

@@ -207,7 +207,7 @@ import { apiService } from '@/services/api';
     const sendTestAlert = async () => {
       try {
         await apiService.sendTestAlert();
-        showToast('Test sent. It should appear on every device with alerts on (and Telegram, if set up).');
+        showToast('Test sent. It should appear on every device with alerts on.');
         setTimeout(() => refreshNotifications({ alertNew: false }), 1500);
       } catch (err) {
         showToast(err.message, 'error');
