@@ -77,5 +77,6 @@ export const apiService = {
 
   // Notifications (admin bell)
   getNotifications: () => request('/notifications'),
+  sendTestAlert: () => request('/alerts/test', { method: 'POST' }),
   markNotificationsRead: (ids) => request('/notifications/read', { method: 'POST', body: ids ? { ids } : { all: true } }),
 };

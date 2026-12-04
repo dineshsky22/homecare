@@ -22,7 +22,7 @@ function timeAgo(iso) {
   return day === 1 ? 'yesterday' : `${day} days ago`;
 }
 
-export default function NotificationBell({ notifications, onOpen, onMarkAllRead, desktopPermission, onEnableDesktop }) {
+export default function NotificationBell({ notifications, onOpen, onMarkAllRead, desktopPermission, onEnableDesktop, onSendTest }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const unread = notifications.filter(n => !n.read).length;
@@ -69,7 +69,7 @@ export default function NotificationBell({ notifications, onOpen, onMarkAllRead,
               onClick={onEnableDesktop}
               className="w-full flex items-center gap-2 px-4 py-2.5 bg-teal-50 text-teal-800 text-xs font-semibold hover:bg-teal-100 cursor-pointer text-left"
             >
-              <BellRing className="w-4 h-4 shrink-0" /> Turn on desktop alerts for new bookings
+              <BellRing className="w-4 h-4 shrink-0" /> Turn on phone &amp; desktop alerts on this device
             </button>
           )}
           {desktopPermission === 'denied' && (
@@ -106,6 +106,15 @@ export default function NotificationBell({ notifications, onOpen, onMarkAllRead,
               );
             })}
           </ul>
+
+          {onSendTest && (
+            <button
+              onClick={onSendTest}
+              className="w-full px-4 py-2.5 border-t border-slate-100 text-[11px] font-semibold text-slate-500 hover:text-teal-700 hover:bg-slate-50 cursor-pointer"
+            >
+              Send test notification
+            </button>
+          )}
         </div>
       )}
     </div>

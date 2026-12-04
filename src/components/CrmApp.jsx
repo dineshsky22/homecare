@@ -82,24 +82,61 @@ import { apiService } from '@/services/api';
     const knownNotificationIds = useRef(null);
     const dismissedIds = useRef(new Set()); // hidden at once, even if a poll is already in flight
 
+    // ---- Push: phone/desktop notifications that arrive even when the CRM is closed ----
+    const urlBase64ToUint8Array = (b64) => {
+      const pad = '='.repeat((4 - (b64.length % 4)) % 4);
+      const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+      return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+    };
+
+    // Subscribe this device and register it with the server. Returns true when push is active.
+    const subscribePush = async () => {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) return false;
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        const res = await fetch('/api/push/subscribe');
+        if (!res.ok) return false;
+        const { publicKey } = await res.json();
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(publicKey) });
+      }
+      const saved = await fetch('/api/push/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(sub.toJSON()),
+      });
+      return saved.ok;
+    };
+
     useEffect(() => {
       if ('Notification' in window) setDesktopPermission(Notification.permission);
-      // Opened with ?tab=enquiries -> jump to that section, then clean the URL
+      // Already allowed on this device: make sure the server still has its subscription
+      if ('Notification' in window && Notification.permission === 'granted') subscribePush().catch(() => {});
+
+      // Opened from a notification (?tab=enquiries) -> jump to that section, then clean the URL
       const tab = new URLSearchParams(window.location.search).get('tab');
       if (tab) {
         setActiveTab(tab);
         window.history.replaceState(null, '', '/');
       }
+      // Notification tapped while the CRM is already open
+      const onMessage = (e) => { if (e.data?.type === 'open-tab') setActiveTab(e.data.tab); };
+      navigator.serviceWorker?.addEventListener('message', onMessage);
+      return () => navigator.serviceWorker?.removeEventListener('message', onMessage);
     }, []);
 
     const enableDesktopAlerts = async () => {
       if (!('Notification' in window)) {
-        showToast('This browser does not support desktop alerts.', 'error');
+        showToast('This browser does not support notifications. On iPhone, add the site to the Home Screen first.', 'error');
         return;
       }
       const result = await Notification.requestPermission();
       setDesktopPermission(result);
-      if (result === 'granted') showToast('Desktop alerts turned on. You will be notified of new bookings while the CRM is open.');
+      if (result !== 'granted') return;
+      const pushOk = await subscribePush().catch(() => false);
+      showToast(pushOk
+        ? 'Alerts on. This device will be notified even when the CRM is closed.'
+        : 'Alerts on while the CRM is open.');
     };
 
     // Short two-tone chime, generated in the browser (no audio file needed)
@@ -120,15 +157,16 @@ import { apiService } from '@/services/api';
       } catch {}
     };
 
-    // Windows notification for a new booking (shown while the CRM is open in any tab)
-    const showDesktopAlert = (n) => {
+    // System notification (Windows / Android). Same tag as the push message, so it never shows twice.
+    const showDesktopAlert = async (n) => {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const alert = new Notification(n.title, { body: n.message, icon: '/favicon.svg', tag: n.id });
-      alert.onclick = () => {
-        window.focus();
-        setActiveTab(n.tab || 'enquiries');
-        alert.close();
-      };
+      const options = { body: n.message, icon: '/icons/icon-192.png', badge: '/icons/badge-96.png', tag: n.id, data: { tab: n.tab || 'enquiries' } };
+      try {
+        const reg = await navigator.serviceWorker?.getRegistration();
+        if (reg) return reg.showNotification(n.title, options); // click handled in sw.js
+      } catch {}
+      const alert = new Notification(n.title, options);
+      alert.onclick = () => { window.focus(); setActiveTab(n.tab || 'enquiries'); alert.close(); };
     };
 
     // Fetch notifications; alert only for website bookings (admins already know about their own actions)
@@ -145,7 +183,7 @@ import { apiService } from '@/services/api';
           setEnquiries(await apiService.getEnquiries());
           playChime();
           showToast(bookings.length === 1 ? `${bookings[0].title}: ${bookings[0].message}` : `${bookings.length} new website bookings`);
-          // Windows notification for every new booking
+          // Windows / phone notification for every new booking
           bookings.forEach(showDesktopAlert);
         }
       } catch {}
@@ -164,6 +202,16 @@ import { apiService } from '@/services/api';
       dismissedIds.current.add(n.id);
       setNotifications(prev => prev.filter(x => x.id !== n.id));
       apiService.markNotificationsRead([n.id]).catch(() => {});
+    };
+
+    const sendTestAlert = async () => {
+      try {
+        await apiService.sendTestAlert();
+        showToast('Test sent. It should appear on every device with alerts on (and Telegram, if set up).');
+        setTimeout(() => refreshNotifications({ alertNew: false }), 1500);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
     };
 
     const markAllNotificationsRead = async () => {
@@ -275,6 +323,7 @@ import { apiService } from '@/services/api';
                   onMarkAllRead: markAllNotificationsRead,
                   desktopPermission,
                   onEnableDesktop: enableDesktopAlerts,
+                  onSendTest: sendTestAlert,
                 }}
               />
 
