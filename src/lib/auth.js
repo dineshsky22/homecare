@@ -58,7 +58,11 @@ export function verifySessionToken(token) {
 export const sessionCookieOptions = {
   httpOnly: true,
   sameSite: 'lax',
-  secure: process.env.NODE_ENV === 'production',
+  // Secure cookies are only stored by browsers over HTTPS. Set COOKIE_SECURE=false
+  // when serving production over plain HTTP (e.g. http://<ip>:<port>).
+  secure: process.env.COOKIE_SECURE
+    ? process.env.COOKIE_SECURE === 'true'
+    : process.env.NODE_ENV === 'production',
   path: '/',
   maxAge: SESSION_MAX_AGE,
 };
